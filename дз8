@@ -1,0 +1,24 @@
+import sqlite3
+
+conn = sqlite3.connect("games.db")
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS my_games (
+    назва TEXT,
+    рік_випуску INTEGER,
+    оцінка REAL
+)
+""")
+
+cursor.execute("INSERT INTO my_games VALUES ('Minecraft', 2011, 9.5)")
+cursor.execute("INSERT INTO my_games VALUES ('The Witcher 3', 2015, 9.8)")
+cursor.execute("INSERT INTO my_games VALUES ('GTA V', 2013, 9.7)")
+
+conn.commit()
+cursor.execute("SELECT * FROM my_games")
+
+for game in cursor.fetchall():
+    print(game)
+
+conn.close()
